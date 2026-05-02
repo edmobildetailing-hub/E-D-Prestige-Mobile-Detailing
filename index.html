@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E&D Prestige Mobile Detailing</title>
+  <meta name="description" content="Premium mobile detailing in the Solano Area. E&D Prestige restores, protects, and elevates your vehicle without you leaving your driveway." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #050505;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .gold {
+      color: #d4af37;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      opacity: 0.88;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #d4af37;
+      opacity: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d76e, #d4af37, #a67c00);
+      color: #050505;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.24);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.38);
+    }
+
+    .btn-outline {
+      border-color: rgba(212, 175, 55, 0.55);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.13);
+      color: #d4af37;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.96), rgba(0,0,0,0.72), rgba(0,0,0,0.42)),
+        url('https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(212,175,55,0.2), transparent 35%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: #d4af37;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: rgba(255,255,255,0.86);
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tagline {
+      color: #d4af37;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .section-dark {
+      background: #050505;
+    }
+
+    .section-panel {
+      background: linear-gradient(180deg, #0b0b0b, #111111);
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .section-subtitle {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.12rem;
+      max-width: 760px;
+      margin-bottom: 42px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .trust-item,
+    .card,
+    .price-card,
+    .testimonial,
+    .faq-item,
+    .process-step {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.24);
+    }
+
+    .trust-item {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card h3,
+    .price-card h3,
+    .process-step h3 {
+      color: #d4af37;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .price-card p,
+    .testimonial p,
+    .faq-item p,
+    .process-step p {
+      color: rgba(255,255,255,0.78);
+    }
+
+    .price-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card.featured {
+      border-color: rgba(212,175,55,0.65);
+      box-shadow: 0 0 45px rgba(212,175,55,0.16);
+    }
+
+    .package-grid {
+      align-items: stretch;
+    }
+
+    .package-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      transition: 0.25s ease;
+    }
+
+    .package-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212,175,55,0.42);
+      box-shadow: 0 0 38px rgba(212,175,55,0.12);
+    }
+
+    .recommended-card::before {
+      content: "Recommended";
+      position: absolute;
+      top: 18px;
+      right: -42px;
+      transform: rotate(35deg);
+      background: linear-gradient(135deg, #f5d76e, #d4af37, #a67c00);
+      color: #050505;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 7px 48px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+
+    .package-note {
+      margin-top: auto;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(212,175,55,0.10);
+      border: 1px solid rgba(212,175,55,0.22);
+      color: rgba(255,255,255,0.88);
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .package-card .btn {
+      width: 100%;
+    }
+
+    .elite-card {
+      border-color: rgba(255,255,255,0.16);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212,175,55,0.14);
+      border: 1px solid rgba(212,175,55,0.35);
+      color: #d4af37;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 14px 0 18px;
+    }
+
+    ul {
+      list-style: none;
+      margin: 22px 0;
+    }
+
+    li {
+      margin-bottom: 11px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    li::before {
+      content: "✔";
+      color: #d4af37;
+      font-weight: 900;
+      margin-right: 9px;
+    }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .addon {
+      min-height: 104px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: rgba(255,255,255,0.88);
+      font-weight: 700;
+    }
+
+    .addon-select-card {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .addon-select-card:hover,
+    .addon-select-card:has(input:checked) {
+      border-color: rgba(212,175,55,0.58);
+      background: rgba(212,175,55,0.10);
+      box-shadow: 0 0 30px rgba(212,175,55,0.10);
+      transform: translateY(-2px);
+    }
+
+    .addon-select-card input {
+      width: 22px;
+      height: 22px;
+      accent-color: #d4af37;
+      cursor: pointer;
+    }
+
+    .addon-name {
+      display: block;
+      color: #ffffff;
+      font-size: 1.04rem;
+      margin-bottom: 4px;
+    }
+
+    .addon-desc {
+      display: block;
+      color: rgba(255,255,255,0.66);
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    .addon-rate {
+      color: #d4af37;
+      font-size: 1.02rem;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .addon-helper {
+      color: rgba(255,255,255,0.68);
+      margin-top: -26px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .before-after {
+      min-height: 460px;
+      border-radius: 30px;
+      display: flex;
+      align-items: flex-end;
+      padding: 34px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.92)),
+        url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1500&q=85') center/cover no-repeat;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .before-after-content {
+      max-width: 680px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .testimonial strong {
+      display: block;
+      color: #d4af37;
+      margin-top: 14px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #d4af37;
+      color: #050505;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .faq-item h3 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .final-cta {
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.94)),
+        url('https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+    }
+
+    .final-cta .section-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .booking-panel {
+      background: linear-gradient(145deg, rgba(212,175,55,0.13), rgba(255,255,255,0.045));
+      border: 1px solid rgba(212,175,55,0.28);
+      border-radius: 30px;
+      padding: 34px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .field {
+      padding: 17px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.28);
+      color: rgba(255,255,255,0.78);
+      font-weight: 700;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .booksy-box {
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(0,0,0,0.34);
+      border: 1px solid rgba(212,175,55,0.22);
+      text-align: center;
+    }
+
+    footer {
+      padding: 48px 0 92px;
+      background: #030303;
+      border-top: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a:hover {
+      color: #d4af37;
+    }
+
+    .sticky-book {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 999;
+      display: none;
+    }
+
+    .sticky-book .btn {
+      width: 100%;
+      box-shadow: 0 0 28px rgba(212,175,55,0.32);
+    }
+
+
+
+    .pricing-note {
+      margin-top: -20px;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,0.72);
+      font-weight: 700;
+    }
+
+    .price-table-wrap {
+      overflow-x: auto;
+      border-radius: 22px;
+      border: 1px solid rgba(212,175,55,0.18);
+      margin-top: 24px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.86);
+    }
+
+    .price-table th {
+      color: #d4af37;
+      background: rgba(0,0,0,0.32);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .price-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .quote-system {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .quote-form,
+    .quote-summary {
+      background: rgba(0,0,0,0.34);
+      border: 1px solid rgba(212,175,55,0.22);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .quote-form label {
+      display: block;
+      margin: 16px 0 8px;
+      color: #d4af37;
+      font-weight: 900;
+    }
+
+    .quote-form select,
+    .quote-form input,
+    .quote-form textarea {
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .quote-form option {
+      background: #0b0b0b;
+      color: #ffffff;
+    }
+
+    .addon-checks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .addon-checks label {
+      margin: 0;
+      color: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .addon-checks input {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    .quote-total {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      line-height: 1;
+      color: #d4af37;
+      font-weight: 900;
+      margin: 16px 0;
+    }
+
+    .quote-breakdown {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .quote-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.84);
+      font-weight: 700;
+    }
+
+    .quote-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .quote-actions .btn {
+      min-height: 46px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .addon-checks label:has(input:checked) {
+      border-color: rgba(212,175,55,0.55);
+      background: rgba(212,175,55,0.13);
+      color: #ffffff;
+    }
+
+    .quote-disclaimer {
+      color: rgba(255,255,255,0.66);
+      font-size: 0.95rem;
+      margin-top: 14px;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(212,175,55,0.14);
+      border: 1px solid rgba(212,175,55,0.45);
+      color: #ffffff;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(255,80,80,0.12);
+      border: 1px solid rgba(255,80,80,0.35);
+      color: #ffffff;
+    }
+
+    .form-status strong {
+      color: #d4af37;
+    }
+
+
+    .submit-loading {
+      opacity: 0.72;
+      cursor: wait;
+      transform: none !important;
+    }
+
+    .success-summary {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.26);
+      border: 1px solid rgba(212,175,55,0.18);
+      color: rgba(255,255,255,0.86);
+      font-weight: 700;
+    }
+
+    .success-summary span {
+      color: #d4af37;
+      font-weight: 900;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .trust-grid,
+      .grid-3,
+      .grid-2,
+      .testimonials-grid,
+      .process-grid,
+      .faq-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-grid {
+        gap: 14px;
+      }
+
+      .addons-grid,
+      .form-grid,
+      .quote-system,
+      .addon-checks {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      section {
+        padding: 66px 0;
+      }
+
+      .hero {
+        min-height: 88vh;
+      }
+
+      .sticky-book {
+        display: block;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-content {
+        padding: 70px 0;
+      }
+
+      .cta-row .btn {
+        width: 100%;
+      }
+
+      .booking-panel,
+      .before-after,
+      .card,
+      .price-card,
+      .testimonial,
+      .faq-item,
+      .process-step {
+        padding: 20px;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo">E&D <span class="gold">Prestige</span></a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="#book" class="btn btn-gold">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="eyebrow">Professional. Mobile. Detail-Obsessed.</span>
+        <h1>Your Car. Reimagined. Without Leaving Your Driveway.</h1>
+        <p>Premium mobile detailing that restores, protects, and elevates your vehicle — without you lifting a finger.</p>
+        <div class="cta-row">
+          <a href="#book" class="btn btn-gold">Book Now</a>
+          <a href="#pricing" class="btn btn-outline">View Packages</a>
+        </div>
+        <div class="tagline">Professional. Mobile. Detail-Obsessed.</div>
+      </div>
+    </section>
+
+    <section class="section-panel">
+      <div class="container trust-grid">
+        <div class="trust-item">✔ Fully Mobile Service — We come to you</div>
+        <div class="trust-item">✔ Professional-Grade Products & Equipment</div>
+        <div class="trust-item">✔ Deep Cleaning, Not Surface Wipes</div>
+        <div class="trust-item">✔ Interior & Exterior Specialists</div>
+        <div class="trust-item">✔ Consistent, High-End Results</div>
+        <div class="trust-item">✔ Satisfaction-Focused Every Time</div>
+      </div>
+    </section>
+
+    <section class="section-dark" id="services">
+      <div class="container">
+        <h2 class="section-title">Premium Detailing Services</h2>
+        <p class="section-subtitle">Built for clean interiors, glossy exteriors, and full vehicle transformations with mobile convenience.</p>
+        <div class="grid-3">
+          <div class="card"><h3>Interior Detailing</h3><p>A deep, restorative clean that removes dirt, stains, and buildup. Your interior feels fresh, sanitized, and like new again.</p></div>
+          <div class="card"><h3>Exterior Detailing</h3><p>Gloss, protection, and a flawless finish. We remove contaminants and restore shine that stands out instantly.</p></div>
+          <div class="card"><h3>Full Detail Packages</h3><p>Complete inside-and-out transformations. Built for those who want the full reset.</p></div>
+          <div class="card"><h3>Ceramic Protection</h3><p>Longer-lasting shine and protection that keeps your vehicle cleaner and easier to maintain.</p></div>
+          <div class="card"><h3>Odor Removal</h3><p>We eliminate odors at the source. No masking. Just a clean, fresh interior.</p></div>
+          <div class="card"><h3>Engine Bay Cleaning</h3><p>A safe, controlled clean that restores the look of your engine bay without risk.</p></div>
+          <div class="card"><h3>Headlight Restoration</h3><p>Clear, bright headlights for better visibility and a sharper overall appearance.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-panel" id="pricing">
+      <div class="container">
+        <h2 class="section-title">Choose Your Detail Package</h2>
+        <p class="section-subtitle">Pick the level of clean your vehicle needs. Every package is built to restore, protect, and elevate your vehicle — then the price scales by vehicle type in the chart below.</p>
+        <p class="pricing-note">Vehicle categories: Coupe / Convertible, Sedan / Station Wagon, Truck, Lifted Heavy Duty Truck, Compact SUV / Hatchback, Full Size SUV / Mini Van.</p>
+
+        <div class="grid-3 package-grid">
+          <div class="price-card package-card">
+            <span class="badge">Maintenance Detail</span>
+            <h3>Full Standard Package</h3>
+            <div class="price">Best for regular upkeep</div>
+            <p>A complete inside-and-out reset. Perfect if your vehicle needs to feel fresh, clean, and protected again.</p>
+            <ul>
+              <li>Full Interior Vacuum</li>
+              <li>Dash & Console Steam Wipe Down</li>
+              <li>Leather Wipe Down, if applicable</li>
+              <li>Carpet Scrub Down</li>
+              <li>Floor Mat Wash</li>
+              <li>Interior & Exterior Window Cleaning</li>
+              <li>Pre-Wash + Contact Wash</li>
+              <li>Tire & Rim Cleaning</li>
+              <li>Tire Dressing</li>
+              <li>Wax Protection</li>
+            </ul>
+            <div class="package-note">Starting at $150 based on vehicle type.</div>
+            <a href="#book" class="btn btn-outline package-pick" data-package-pick="fullStandard">Select Standard</a>
+          </div>
+
+          <div class="price-card package-card featured recommended-card">
+            <span class="badge">Most Booked</span>
+            <h3>Full Prestige Package</h3>
+            <div class="price">Best value for deep cleaning</div>
+            <p>Deep cleaning plus premium protection. This is the best choice for customers who want the vehicle restored and easier to maintain.</p>
+            <ul>
+              <li>Everything in Standard Package</li>
+              <li>Clay Bar Treatment for Smooth Paint</li>
+              <li>Chemical Decontamination on Rims</li>
+              <li>Premium Ceramic Sealant for Longer-Lasting Shine</li>
+              <li>Engine Bay Detail & Dressing</li>
+              <li>Deep Leather Cleaning & Conditioning</li>
+              <li>Hot Water Carpet & Mat Extraction</li>
+              <li>Fabric Stain Protection</li>
+              <li>UV Protection on Interior Surfaces</li>
+            </ul>
+            <div class="package-note">Recommended for the best overall transformation.</div>
+            <a href="#book" class="btn btn-gold package-pick" data-package-pick="fullPrestige">Select Prestige</a>
+          </div>
+
+          <div class="price-card package-card elite-card">
+            <span class="badge">Top Tier</span>
+            <h3>Full Elite Package</h3>
+            <div class="price">Best for maximum results</div>
+            <p>Our highest-level detail for customers who want the full Prestige service with extra enhancement, gloss, and clarity.</p>
+            <ul>
+              <li>Everything in Prestige Package</li>
+              <li>Paint Enhancement for Improved Gloss</li>
+              <li>Headlight Restoration</li>
+              <li>Extra Attention to Detail Areas</li>
+              <li>Extended Cleaning Time for Maximum Results</li>
+            </ul>
+            <div class="package-note">For vehicles that need the full premium treatment.</div>
+            <a href="#book" class="btn btn-outline package-pick" data-package-pick="fullElite">Select Elite</a>
+          </div>
+        </div>
+
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Coupe / Convertible</th>
+                <th>Sedan / Station Wagon</th>
+                <th>Truck</th>
+                <th>Lifted Heavy Duty Truck</th>
+                <th>Compact SUV / Hatchback</th>
+                <th>Full Size SUV / Mini Van</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Standard Interior</td><td>$75</td><td>$75</td><td>$80</td><td>$95</td><td>$95</td><td>$105</td></tr>
+              <tr><td>Standard Exterior</td><td>$75</td><td>$75</td><td>$80</td><td>$95</td><td>$95</td><td>$105</td></tr>
+              <tr><td>Full Standard Package</td><td>$150</td><td>$150</td><td>$160</td><td>$190</td><td>$190</td><td>$210</td></tr>
+              <tr><td>Prestige Interior</td><td>$145</td><td>$145</td><td>$165</td><td>$180</td><td>$205</td><td>$225</td></tr>
+              <tr><td>Prestige Exterior</td><td>$145</td><td>$145</td><td>$165</td><td>$180</td><td>$205</td><td>$225</td></tr>
+              <tr><td>Full Prestige Package</td><td>$275</td><td>$290</td><td>$330</td><td>$360</td><td>$410</td><td>$440</td></tr>
+              <tr><td>Full Elite Package</td><td>$435</td><td>$450</td><td>$490</td><td>$520</td><td>$570</td><td>$600</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-title" style="font-size:2rem; margin-top:52px;">Add-Ons</h3>
+        <p class="addon-helper">Tap any add-on below to include it in the instant quote calculator.</p>
+        <div class="addons-grid" aria-label="Selectable add-ons">
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="clayBar" aria-label="Add Clay Bar">
+            <span><span class="addon-name">Clay Bar</span><span class="addon-desc">Smooths paint by removing bonded surface contaminants.</span></span>
+            <strong class="addon-rate" data-addon-price="clayBar">From $40</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="rimDecon" aria-label="Add Chemical Decontamination for Rims">
+            <span><span class="addon-name">Chemical Decontamination (Rims)</span><span class="addon-desc">Breaks down stubborn brake dust and rim buildup.</span></span>
+            <strong class="addon-rate" data-addon-price="rimDecon">From $15</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="ceramicSealant" aria-label="Add Premium Ceramic Sealant">
+            <span><span class="addon-name">Premium Ceramic Sealant</span><span class="addon-desc">Adds slick shine and longer-lasting exterior protection.</span></span>
+            <strong class="addon-rate" data-addon-price="ceramicSealant">From $15</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="engineBay" aria-label="Add Engine Bay Detail and Dressing">
+            <span><span class="addon-name">Engine Bay Detail/Dressing</span><span class="addon-desc">Careful engine bay clean with a dressed finish.</span></span>
+            <strong class="addon-rate" data-addon-price="engineBay">$50</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="uvProtection" aria-label="Add UV Protection on Interior Plastic">
+            <span><span class="addon-name">UV Interior Plastic Protection</span><span class="addon-desc">Helps protect interior plastics from fading and drying.</span></span>
+            <strong class="addon-rate" data-addon-price="uvProtection">From $15</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="leatherConditioning" aria-label="Add Leather Deep Clean and Conditioning">
+            <span><span class="addon-name">Leather Deep Clean & Conditioning</span><span class="addon-desc">Deep clean and condition leather surfaces.</span></span>
+            <strong class="addon-rate" data-addon-price="leatherConditioning">$45</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="carpetExtraction" aria-label="Add Hot Water Extraction for Carpet and Mats">
+            <span><span class="addon-name">Hot Water Extraction Carpet/Mats</span><span class="addon-desc">Deeper extraction for carpets and floor mats.</span></span>
+            <strong class="addon-rate" data-addon-price="carpetExtraction">$60</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="fabricProtectant" aria-label="Add Fabric Stain Protectant">
+            <span><span class="addon-name">Fabric Stain Protectant</span><span class="addon-desc">Adds protection to fabric surfaces after cleaning.</span></span>
+            <strong class="addon-rate" data-addon-price="fabricProtectant">$15</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="paintEnhancement" aria-label="Add Paint Enhancement">
+            <span><span class="addon-name">Paint Enhancement</span><span class="addon-desc">Boosts gloss and improves overall exterior appearance.</span></span>
+            <strong class="addon-rate" data-addon-price="paintEnhancement">$100</strong>
+          </label>
+          <label class="addon addon-select-card">
+            <input type="checkbox" data-addon="headlightRestoration" aria-label="Add Headlight Restoration">
+            <span><span class="addon-name">Headlight Restoration</span><span class="addon-desc">Improves cloudy headlights for a cleaner, sharper look.</span></span>
+            <strong class="addon-rate" data-addon-price="headlightRestoration">$60</strong>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark">
+      <div class="container">
+        <h2 class="section-title">Why Choose E&D Prestige?</h2>
+        <p class="section-subtitle">Luxury-level convenience with high attention to detail.</p>
+        <div class="grid-3">
+          <div class="card"><h3>We Come to You</h3><p>No waiting. No driving. No interruptions to your day.</p></div>
+          <div class="card"><h3>Detail-Oriented Work</h3><p>We focus on the small things most people miss.</p></div>
+          <div class="card"><h3>Instant Results You Can See</h3><p>From dull to glossy. From dirty to clean — immediately.</p></div>
+          <div class="card"><h3>Premium Products Only</h3><p>We use high-quality tools and chemicals designed for real results.</p></div>
+          <div class="card"><h3>Consistent Quality Every Time</h3><p>Same high standard, every visit.</p></div>
+          <div class="card"><h3>Built Around Convenience</h3><p>We work on your schedule, not the other way around.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-panel">
+      <div class="container">
+        <div class="before-after">
+          <div class="before-after-content">
+            <h2 class="section-title">From Worn Out to Showroom Ready</h2>
+            <p class="section-subtitle">This isn’t just cleaning — it’s a full transformation. We bring your vehicle back to life with results you can see instantly.</p>
+            <a href="#book" class="btn btn-gold">Start Your Transformation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark">
+      <div class="container">
+        <h2 class="section-title">Customer Results</h2>
+        <p class="section-subtitle">Real reactions from people who wanted their vehicle handled the right way.</p>
+        <div class="testimonials-grid">
+          <div class="testimonial"><p>“Didn’t expect my car to look this good again. Interior felt brand new.”</p><strong>— Marcus T.</strong></div>
+          <div class="testimonial"><p>“They pulled up, handled everything, and the results were crazy. Worth it.”</p><strong>— Jasmine R.</strong></div>
+          <div class="testimonial"><p>“My truck hasn’t looked like this since I bought it. Super clean work.”</p><strong>— David L.</strong></div>
+          <div class="testimonial"><p>“Prestige package is different. Paint feels smooth and interior is flawless.”</p><strong>— Kevin S.</strong></div>
+          <div class="testimonial"><p>“Fast, professional, and the car came out perfect.”</p><strong>— Alyssa M.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-panel" id="process">
+      <div class="container">
+        <h2 class="section-title">Our Process</h2>
+        <p class="section-subtitle">Booking is simple. The results are premium.</p>
+        <div class="process-grid">
+          <div class="process-step"><div class="step-number">1</div><h3>Book</h3><p>Choose your package and schedule your time.</p></div>
+          <div class="process-step"><div class="step-number">2</div><h3>We Arrive</h3><p>We come fully equipped and ready to work.</p></div>
+          <div class="process-step"><div class="step-number">3</div><h3>We Detail</h3><p>Deep cleaning and restoration done the right way.</p></div>
+          <div class="process-step"><div class="step-number">4</div><h3>You Enjoy</h3><p>Drive away in a clean, refreshed vehicle.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark" id="faq">
+      <div class="container">
+        <h2 class="section-title">FAQ</h2>
+        <p class="section-subtitle">Quick answers before you book.</p>
+        <div class="faq-grid">
+          <div class="faq-item"><h3>How long does a detail take?</h3><p>Most services take 2–4 hours depending on the package and vehicle condition.</p></div>
+          <div class="faq-item"><h3>Do I need to provide water or power?</h3><p>No. We come fully equipped, but access can help speed things up.</p></div>
+          <div class="faq-item"><h3>What’s the difference between Standard and Prestige?</h3><p>Prestige includes deeper cleaning, paint treatment, and added protection.</p></div>
+          <div class="faq-item"><h3>Do you service apartments or workplaces?</h3><p>Yes, as long as there’s safe space to work.</p></div>
+          <div class="faq-item"><h3>What forms of payment do you accept?</h3><p>Cash, card, and digital payments.</p></div>
+          <div class="faq-item"><h3>Can you remove stains?</h3><p>Most stains can be significantly reduced or removed.</p></div>
+          <div class="faq-item"><h3>What happens if it rains?</h3><p>We have a canopy.</p></div>
+          <div class="faq-item"><h3>How often should I get my car detailed?</h3><p>Every 3–4 weeks for best results.</p></div>
+          <div class="faq-item"><h3>Do you service SUVs and trucks?</h3><p>Yes. Pricing adjusts based on vehicle size.</p></div>
+          <div class="faq-item"><h3>Is ceramic sealant worth it?</h3><p>Yes. It adds protection and keeps your car cleaner longer.</p></div>
+          <div class="faq-item"><h3>Do you clean engine bays safely?</h3><p>Yes. We use controlled and safe methods.</p></div>
+          <div class="faq-item"><h3>Can I customize my service?</h3><p>Yes. Add-ons allow you to build your own package.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <h2 class="section-title">Stop Driving a Dirty Car. Upgrade It Today.</h2>
+        <p class="section-subtitle">Appointments fill quickly. Lock in your detail now.</p>
+        <div class="cta-row" style="justify-content:center;">
+          <a href="#book" class="btn btn-gold">Book Now</a>
+          <a href="#pricing" class="btn btn-outline">View Packages</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-panel" id="book">
+      <div class="container">
+        <div class="booking-panel">
+          <h2 class="section-title">Book Your Detail</h2>
+          <p class="section-subtitle">Choose your vehicle type, package, and add-ons. The estimated price updates automatically, then sends the request to your email so you can manually confirm the appointment.</p>
+
+          <form id="quoteRequestForm" name="detail-quote-request" action="https://formspree.io/f/mbdwlzrg" method="POST" class="quote-request-form">
+            <input type="hidden" name="_subject" value="New E&D Prestige Quote Request" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" id="quoteTotalField" name="Estimated Quote Total" value="$75" />
+            <input type="hidden" id="quoteBreakdownField" name="Quote Breakdown" value="Standard Interior - $75" />
+            <input type="hidden" id="selectedAddonsField" name="Selected Add-Ons With Prices" value="None" />
+
+            <div class="quote-system">
+              <div class="quote-form">
+                <label for="customerName">Name</label>
+                <input id="customerName" name="Customer Name" type="text" placeholder="Your name" required />
+
+                <label for="customerPhone">Phone Number</label>
+                <input id="customerPhone" name="Phone Number" type="tel" placeholder="Your phone number" required />
+
+                <label for="customerEmail">Email</label>
+                <input id="customerEmail" name="Customer Email" type="email" placeholder="Your email for confirmation" required />
+
+                <label for="vehicleType">Vehicle Type</label>
+                <select id="vehicleType" name="Vehicle Type">
+                  <option value="coupeConvertible">Coupe / Convertible</option>
+                  <option value="sedanStation">Sedan / Station Wagon</option>
+                  <option value="truck">Truck</option>
+                  <option value="heavyTruck">Lifted Heavy Duty Truck</option>
+                  <option value="compactSuv">Compact SUV / Hatchback</option>
+                  <option value="fullSuv">Full Size SUV / Mini Van</option>
+                </select>
+
+                <label for="packageType">Service Package</label>
+                <select id="packageType" name="Service Package">
+                  <option value="standardInterior">Standard Interior</option>
+                  <option value="standardExterior">Standard Exterior</option>
+                  <option value="fullStandard">Full Standard Package</option>
+                  <option value="prestigeInterior">Prestige Interior</option>
+                  <option value="prestigeExterior">Prestige Exterior</option>
+                  <option value="fullPrestige">Full Prestige Package</option>
+                  <option value="fullElite">Full Elite Package</option>
+                </select>
+
+                <label>Add-Ons</label>
+                <div class="addon-checks">
+                  <label><input type="checkbox" name="Add-Ons" value="Clay Bar" data-addon="clayBar"> Clay Bar</label>
+                  <label><input type="checkbox" name="Add-Ons" value="Rim Decontamination" data-addon="rimDecon"> Rim Decontamination</label>
+                  <label><input type="checkbox" name="Add-Ons" value="Ceramic Sealant" data-addon="ceramicSealant"> Ceramic Sealant</label>
+                  <label><input type="checkbox" name="Add-Ons" value="Engine Bay Detail" data-addon="engineBay"> Engine Bay Detail</label>
+                  <label><input type="checkbox" name="Add-Ons" value="UV Interior Protection" data-addon="uvProtection"> UV Interior Protection</label>
+                  <label><input type="checkbox" name="Add-Ons" value="Leather Deep Clean" data-addon="leatherConditioning"> Leather Deep Clean</label>
+                  <label><input type="checkbox" name="Add-Ons" value="Carpet/Mats Extraction" data-addon="carpetExtraction"> Carpet/Mats Extraction</label>
+                  <label><input type="checkbox" name="Add-Ons" value="Fabric Stain Protectant" data-addon="fabricProtectant"> Fabric Stain Protectant</label>
+                  <label><input type="checkbox" name="Add-Ons" value="Paint Enhancement" data-addon="paintEnhancement"> Paint Enhancement</label>
+                  <label><input type="checkbox" name="Add-Ons" value="Headlight Restoration" data-addon="headlightRestoration"> Headlight Restoration</label>
+                </div>
+
+                <label for="customerLocation">Location</label>
+                <input id="customerLocation" name="Service Location" type="text" placeholder="City or address" required />
+
+                <label for="preferredTime">Preferred Date & Time</label>
+                <input id="preferredTime" name="Preferred Date and Time" type="text" placeholder="Example: Saturday morning" required />
+
+                <label for="vehicleDetails">Vehicle Make, Model, and Notes</label>
+                <textarea id="vehicleDetails" name="Vehicle Details and Notes" placeholder="Example: 2018 Honda Civic. Seats have stains. Parked at home driveway."></textarea>
+              </div>
+
+              <div class="quote-summary">
+                <span class="badge">Live Price Estimate</span>
+                <h3 class="gold" style="font-size:1.5rem;">Estimated Price</h3>
+                <div class="quote-total" id="quoteTotal">$75</div>
+                <div class="quote-breakdown" id="quoteBreakdown"></div>
+                <div class="quote-actions">
+                  <button type="button" class="btn btn-outline" id="clearAddonsBtn">Clear Add-Ons</button>
+                  <a href="#pricing" class="btn btn-outline">View Packages</a>
+                </div>
+                <p class="quote-disclaimer">Final price may change if the vehicle condition is heavier than expected. After you submit, E&D Prestige will review the request, manually book the appointment, then send your official Booksy confirmation/receipt by email.</p>
+                <button type="submit" class="btn btn-gold" id="submitQuoteBtn" style="width:100%; margin-top:18px;">Send Booking Request</button>
+                <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
+
+          <div class="booksy-box">
+            <h3 class="gold" style="font-size:1.5rem; margin-bottom:10px;">Manual Booking After Quote</h3>
+            <p style="margin-bottom:0; color:rgba(255,255,255,0.78);">Once the customer submits the quote request, the details are emailed to you through Formspree. You can manually confirm the appointment, book them through Booksy, then send the Booksy receipt as their official confirmation email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="logo">E&D <span class="gold">Prestige</span> Mobile Detailing</h2>
+        <p style="color:rgba(255,255,255,0.72); margin-top:12px;">Premium mobile detailing built on convenience, precision, and results.</p>
+      </div>
+      <div class="footer-links">
+        <strong class="gold">Navigation</strong>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#book">Contact</a>
+      </div>
+      <div class="footer-links">
+        <strong class="gold">Contact</strong>
+        <span>Phone: (707) 345-1944</span>
+        <span>Email: edmobildetailing@edprestigemobiledetailing.com</span>
+        <span>Service Area: Solano Area</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-book">
+    <a href="#book" class="btn btn-gold">Book Now</a>
+  </div>
+
+  <script>
+    const packagePrices = {
+      standardInterior: { label: 'Standard Interior', coupeConvertible: 75, sedanStation: 75, truck: 80, heavyTruck: 95, compactSuv: 95, fullSuv: 105 },
+      standardExterior: { label: 'Standard Exterior', coupeConvertible: 75, sedanStation: 75, truck: 80, heavyTruck: 95, compactSuv: 95, fullSuv: 105 },
+      fullStandard: { label: 'Full Standard Package', coupeConvertible: 150, sedanStation: 150, truck: 160, heavyTruck: 190, compactSuv: 190, fullSuv: 210 },
+      prestigeInterior: { label: 'Prestige Interior', coupeConvertible: 145, sedanStation: 145, truck: 165, heavyTruck: 180, compactSuv: 205, fullSuv: 225 },
+      prestigeExterior: { label: 'Prestige Exterior', coupeConvertible: 145, sedanStation: 145, truck: 165, heavyTruck: 180, compactSuv: 205, fullSuv: 225 },
+      fullPrestige: { label: 'Full Prestige Package', coupeConvertible: 275, sedanStation: 290, truck: 330, heavyTruck: 360, compactSuv: 410, fullSuv: 440 },
+      fullElite: { label: 'Full Elite Package', coupeConvertible: 435, sedanStation: 450, truck: 490, heavyTruck: 520, compactSuv: 570, fullSuv: 600 }
+    };
+
+    const vehicleLabels = {
+      coupeConvertible: 'Coupe / Convertible',
+      sedanStation: 'Sedan / Station Wagon',
+      truck: 'Truck',
+      heavyTruck: 'Lifted Heavy Duty Truck',
+      compactSuv: 'Compact SUV / Hatchback',
+      fullSuv: 'Full Size SUV / Mini Van'
+    };
+
+    const addOnPrices = {
+      clayBar: { label: 'Clay Bar', coupeConvertible: 40, sedanStation: 40, truck: 45, heavyTruck: 55, compactSuv: 60, fullSuv: 65 },
+      rimDecon: { label: 'Chemical Decontamination (Rims)', coupeConvertible: 15, sedanStation: 15, truck: 20, heavyTruck: 20, compactSuv: 20, fullSuv: 20 },
+      ceramicSealant: { label: 'Premium Ceramic Sealant', coupeConvertible: 15, sedanStation: 15, truck: 20, heavyTruck: 20, compactSuv: 20, fullSuv: 20 },
+      engineBay: { label: 'Engine Bay Detail/Dressing', coupeConvertible: 50, sedanStation: 50, truck: 50, heavyTruck: 50, compactSuv: 50, fullSuv: 50 },
+      uvProtection: { label: 'UV Protection on Interior Plastic', coupeConvertible: 15, sedanStation: 15, truck: 25, heavyTruck: 25, compactSuv: 25, fullSuv: 25 },
+      leatherConditioning: { label: 'Deep Clean & Conditioning Leather', coupeConvertible: 45, sedanStation: 45, truck: 45, heavyTruck: 45, compactSuv: 45, fullSuv: 45 },
+      carpetExtraction: { label: 'Hot Water Extraction Carpet/Mats', coupeConvertible: 60, sedanStation: 60, truck: 60, heavyTruck: 60, compactSuv: 60, fullSuv: 60 },
+      fabricProtectant: { label: 'Fabric Stain Protectant', coupeConvertible: 15, sedanStation: 15, truck: 15, heavyTruck: 15, compactSuv: 15, fullSuv: 15 },
+      paintEnhancement: { label: 'Paint Enhancement', coupeConvertible: 100, sedanStation: 100, truck: 100, heavyTruck: 100, compactSuv: 100, fullSuv: 100 },
+      headlightRestoration: { label: 'Headlight Restoration', coupeConvertible: 60, sedanStation: 60, truck: 60, heavyTruck: 60, compactSuv: 60, fullSuv: 60 }
+    };
+
+    function formatMoney(amount) {
+      return '$' + amount.toLocaleString();
+    }
+
+    function syncAddonSelection(addonKey, checked) {
+      document.querySelectorAll(`input[data-addon="${addonKey}"]`).forEach((input) => {
+        input.checked = checked;
+      });
+    }
+
+    function updateAddonDisplayPrices(vehicleType) {
+      document.querySelectorAll('[data-addon-price]').forEach((priceEl) => {
+        const addonKey = priceEl.dataset.addonPrice;
+        const addOn = addOnPrices[addonKey];
+        if (!addOn) return;
+        priceEl.textContent = formatMoney(addOn[vehicleType]);
+      });
+    }
+
+    function getSelectedAddonKeys() {
+      return Object.keys(addOnPrices).filter((addonKey) => {
+        return Array.from(document.querySelectorAll(`input[data-addon="${addonKey}"]`)).some((input) => input.checked);
+      });
+    }
+
+    function updateQuote() {
+      const vehicleType = document.getElementById('vehicleType')?.value || 'coupeConvertible';
+      const packageType = document.getElementById('packageType')?.value || 'standardInterior';
+      const selectedPackage = packagePrices[packageType];
+      const selectedPackagePrice = selectedPackage[vehicleType];
+      let total = selectedPackagePrice;
+      const lines = [
+        `<div class="quote-line"><span>Vehicle Type</span><strong>${vehicleLabels[vehicleType]}</strong></div>`,
+        `<div class="quote-line"><span>${selectedPackage.label}</span><strong>${formatMoney(selectedPackagePrice)}</strong></div>`
+      ];
+      const selectedAddonPlain = [];
+
+      updateAddonDisplayPrices(vehicleType);
+
+      getSelectedAddonKeys().forEach((addonKey) => {
+        const addOn = addOnPrices[addonKey];
+        const price = addOn[vehicleType];
+        total += price;
+        lines.push(`<div class="quote-line"><span>${addOn.label}</span><strong>${formatMoney(price)}</strong></div>`);
+        selectedAddonPlain.push(`${addOn.label} - ${formatMoney(price)}`);
+      });
+
+      if (selectedAddonPlain.length === 0) {
+        lines.push('<div class="quote-line"><span>Add-Ons</span><strong>None selected</strong></div>');
+      }
+
+      const totalFormatted = formatMoney(total);
+      const plainBreakdown = `${vehicleLabels[vehicleType]} | ${selectedPackage.label} - ${formatMoney(selectedPackagePrice)}${selectedAddonPlain.length ? ' | ' + selectedAddonPlain.join(' | ') : ' | No add-ons'} | Estimated Total - ${totalFormatted}`;
+      document.getElementById('quoteTotal').textContent = totalFormatted;
+      document.getElementById('quoteBreakdown').innerHTML = lines.join('');
+      document.getElementById('quoteTotalField').value = totalFormatted;
+      document.getElementById('quoteBreakdownField').value = plainBreakdown;
+      document.getElementById('selectedAddonsField').value = selectedAddonPlain.length ? selectedAddonPlain.join(', ') : 'None';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('#vehicleType, #packageType').forEach((element) => {
+        element.addEventListener('change', updateQuote);
+      });
+
+      document.querySelectorAll('input[data-addon]').forEach((element) => {
+        element.addEventListener('change', (event) => {
+          syncAddonSelection(event.target.dataset.addon, event.target.checked);
+          updateQuote();
+        });
+      });
+
+      document.querySelectorAll('[data-package-pick]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const packageSelect = document.getElementById('packageType');
+          if (packageSelect) {
+            packageSelect.value = button.dataset.packagePick;
+            updateQuote();
+          }
+        });
+      });
+
+      const clearAddonsBtn = document.getElementById('clearAddonsBtn');
+      if (clearAddonsBtn) {
+        clearAddonsBtn.addEventListener('click', () => {
+          document.querySelectorAll('input[data-addon]').forEach((input) => {
+            input.checked = false;
+          });
+          updateQuote();
+        });
+      }
+
+      const quoteRequestForm = document.getElementById('quoteRequestForm');
+      const formStatus = document.getElementById('formStatus');
+      const submitQuoteBtn = document.getElementById('submitQuoteBtn');
+
+      if (quoteRequestForm) {
+        quoteRequestForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          updateQuote();
+
+          const formAction = quoteRequestForm.getAttribute('action');
+
+          if (!formAction || formAction.includes('YOUR_FORMSPREE_ID')) {
+            formStatus.className = 'form-status error';
+            formStatus.innerHTML = '<strong>Formspree link needed.</strong><br>Add your real Formspree link so quote requests can be emailed to you.';
+            return;
+          }
+
+          const sentTotal = document.getElementById('quoteTotalField').value;
+          const sentBreakdown = document.getElementById('quoteBreakdownField').value;
+
+          submitQuoteBtn.disabled = true;
+          submitQuoteBtn.classList.add('submit-loading');
+          submitQuoteBtn.textContent = 'Sending Request...';
+          formStatus.className = 'form-status';
+          formStatus.innerHTML = '';
+
+          try {
+            const response = await fetch(formAction, {
+              method: 'POST',
+              body: new FormData(quoteRequestForm),
+              headers: {
+                'Accept': 'application/json'
+              }
+            });
+
+            if (response.ok) {
+              formStatus.className = 'form-status success';
+              formStatus.innerHTML = '<strong>✅ Quote request received.</strong><br>Thank you — E&D Prestige got your request. We will review your details, manually confirm the appointment, and send your official confirmation by email or text.<div class="success-summary"><span>Estimated Total Sent:</span> ' + sentTotal + '<br><span>Quote Details:</span> ' + sentBreakdown + '</div>';
+              formStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              quoteRequestForm.reset();
+              document.querySelectorAll('input[data-addon]').forEach((input) => {
+                input.checked = false;
+              });
+              updateQuote();
+            } else {
+              formStatus.className = 'form-status error';
+              formStatus.innerHTML = '<strong>Your request did not send.</strong><br>Please check the Formspree link or try again. This page will not redirect you to the blocked screen.';
+              formStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          } catch (error) {
+            formStatus.className = 'form-status error';
+            formStatus.innerHTML = '<strong>Connection issue.</strong><br>Your request was not sent. Please check the Formspree link and internet connection, then try again.';
+          } finally {
+            submitQuoteBtn.disabled = false;
+            submitQuoteBtn.classList.remove('submit-loading');
+            submitQuoteBtn.textContent = 'Send Booking Request';
+          }
+        });
+      }
+
+      updateQuote();
+    });
+  </script>
+</body>
+</html>
